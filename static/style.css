@@ -1,0 +1,9 @@
+body { font-family: system-ui, sans-serif; background: #f6f6f7; color: #1d2430; margin: 0; }
+main { max-width: 760px; margin: 0 auto; padding: 16px; }
+#map { height: 320px; border-radius: 8px; margin-bottom: 16px; }
+form { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+label { display: flex; flex-direction: column; gap: 4px; font-size: .9rem; }
+input, select { padding: 8px; border: 1px solid #bbc2cc; border-radius: 6px; }
+button { grid-column: 1 / -1; padding: 12px; border: 0; border-radius: 6px; background: #c62a39; color: #fff; font-size: 1rem; }
+.result { background: #fff; border-left: 6px solid #c62a39; border-radius: 8px; padding: 2px 16px; }
+.error { color: #b3261e; }

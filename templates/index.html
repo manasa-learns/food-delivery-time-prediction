@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Delivery Time Estimator</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main>
+  <h1>Food Delivery Time Estimator</h1>
+  <p>Trained on {{ "{:,}".format(metrics.rows_used) }} past orders from Indian cities.
+     Typical error on unseen orders: {{ "%.1f"|format(metrics.model_mae) }} minutes.</p>
+
+  {% if result %}
+  <section class="result">
+    <h2>About {{ result.minutes }} minutes</h2>
+    <p>Likely range: {{ result.low }} to {{ result.high }} minutes. Straight-line distance: {{ result.distance_km }} km.</p>
+    {% if result.effects %}
+    <ul>{% for e in result.effects %}<li>Compared with calm conditions, {{ e.factor }} changes it by {{ "%+.1f"|format(e.minutes) }} min</li>{% endfor %}</ul>
+    {% endif %}
+  </section>
+  {% endif %}
+  {% for message in errors.values() %}<p class="error">{{ message }}</p>{% endfor %}
+
+  <p id="hint">Click the map to set the restaurant, then click again for the customer.</p>
+  <div id="map"></div>
+
+  <form method="post" novalidate>
+    {% for name, spec in numeric.items() %}
+    <label>{{ spec[0] }}
+      <input type="number" id="{{ name }}" name="{{ name }}" min="{{ spec[1] }}" max="{{ spec[2] }}" step="{{ spec[3] }}" value="{{ values.get(name, '') }}">
+    </label>
+    {% endfor %}
+    {% for name, spec in categorical.items() %}
+    <label>{{ spec[0] }}
+      <select name="{{ name }}">
+        {% for choice in spec[1] %}<option {% if values.get(name) == choice %}selected{% endif %}>{{ choice }}</option>{% endfor %}
+      </select>
+    </label>
+    {% endfor %}
+    <button>Estimate delivery time</button>
+  </form>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="{{ url_for('static', filename='map.js') }}"></script>
+</body>
+</html>
