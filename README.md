@@ -5,6 +5,10 @@ Pick the restaurant and customer on a map and get the estimated minutes,
 a likely range, and the effect of traffic, weather and festivals.
 It also has a JSON API at `/predict`.
 
+## Screenshots
+<img width="1000" height="480" alt="app-screenshot" src="https://github.com/user-attachments/assets/5c2fbafe-f14b-4355-85a7-6a71f8eee947" />
+
+
 ## Data setup (needed before running)
 The data file is not included because its sharing terms are unclear.
 
